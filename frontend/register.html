@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - CampusBites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/recipe-assistant.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <a href="index.html" class="close-btn" title="Close"><i class="fas fa-times"></i></a>
+      <div class="auth-image">
+        <img src="assets/images/logo-white.png" alt="CampusBites">
+        <h2>Join CampusBites!</h2>
+        <p>Register to order food or become a delivery partner</p>
+      </div>
+
+      <div class="auth-form-wrapper">
+        <h2>Create Your Account</h2>
+        <p>Fill in your details to get started</p>
+
+        <div id="registerError" class="error-message" style="display: none;"></div>
+
+        <form class="auth-form" id="registerForm">
+          <div class="form-row">
+            <div class="form-group form-col">
+              <label for="fullName">Full Name *</label>
+              <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+              </div>
+            </div>
+            <div class="form-group form-col">
+              <label for="email">Email Address *</label>
+              <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-col">
+              <label for="phoneNumber">Phone Number *</label>
+              <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="03XXXXXXXXX" maxlength="11" required>
+              </div>
+            </div>
+            <div class="form-group form-col">
+              <label for="department">Department *</label>
+              <div class="input-group">
+                <i class="fas fa-building"></i>
+                <input type="text" id="department" name="department" placeholder="e.g., Computer Science" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Register As *</label>
+            <div class="role-selection">
+              <div class="role-option">
+                <input type="radio" id="roleCustomer" name="role" value="customer" checked>
+                <label for="roleCustomer">
+                  <i class="fas fa-utensils"></i>
+                  <span>Customer</span>
+                  <small>Order Food</small>
+                </label>
+              </div>
+              <div class="role-option">
+                <input type="radio" id="roleDelivery" name="role" value="delivery">
+                <label for="roleDelivery">
+                  <i class="fas fa-motorcycle"></i>
+                  <span>Delivery Boy</span>
+                  <small>Deliver Food</small>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" id="availabilitySection" style="display: none;">
+            <div class="availability-checkbox">
+              <input type="checkbox" id="isAvailable" name="isAvailable">
+              <label for="isAvailable">I am available for delivery immediately</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-col">
+              <label for="password">Password *</label>
+              <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="Create a password" minlength="6" required>
+                <i class="fas fa-eye toggle-password"></i>
+              </div>
+            </div>
+            <div class="form-group form-col">
+              <label for="confirmPassword">Confirm Password *</label>
+              <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: normal;">
+              <input type="checkbox" name="terms" required style="width: auto; margin-top: 5px;">
+              <span>I agree to the <a href="#" style="color: var(--primary-color);">Terms of Service</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> Register
+          </button>
+        </form>
+
+        <div class="auth-links">
+          <p>Already have an account? <a href="login.html">Login Here</a></p>
+          <p style="margin-top: 15px;"><a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/recipe-assistant.js"></script>
+</body>
+</html>

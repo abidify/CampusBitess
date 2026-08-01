@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CampusBites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/recipe-assistant.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <a href="index.html" class="close-btn" title="Close"><i class="fas fa-times"></i></a>
+      <div class="auth-image">
+        <img src="assets/images/logo-white.png" alt="CampusBites">
+        <h2>Welcome Back!</h2>
+        <p>Login to order delicious food or manage your deliveries</p>
+      </div>
+
+      <div class="auth-form-wrapper">
+        <h2>Login to Your Account</h2>
+        <p>Enter your credentials to access your account</p>
+
+        <div id="loginError" class="error-message" style="display: none;"></div>
+
+        <div class="demo-login-wrapper">
+          <p class="demo-title">Quick Demo Access</p>
+          <div class="demo-buttons-grid">
+            <button type="button" class="demo-login-btn" data-email="customer@example.com"
+              data-password="customer123">Customer</button>
+            <button type="button" class="demo-login-btn" data-email="delivery@example.com"
+              data-password="delivery123">Delivery</button>
+            <button type="button" class="demo-login-btn" data-email="admin@campusbites.com"
+              data-password="admin123">Admin</button>
+          </div>
+        </div>
+        <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="password" name="password" placeholder="Enter your password" required>
+              <i class="fas fa-eye toggle-password"></i>
+            </div>
+          </div>
+
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" name="remember" style="width: auto;">
+              <span style="font-weight: normal;">Remember me</span>
+            </label>
+            <a href="#" style="color: var(--primary-color); font-size: 0.9rem;">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </button>
+        </form>
+
+        <div class="auth-links">
+          <p>Don't have an account? <a href="register.html">Register Now</a></p>
+          <p style="margin-top: 15px;"><a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to
+              Home</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/recipe-assistant.js"></script>
+</body>
+
+</html>

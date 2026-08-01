@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusBites - Food Delivery for College</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/recipe-assistant.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="assets/images/logo.png" alt="CampusBites">
+        <span>Campus<span>Bites</span></span>
+      </a>
+
+      <ul class="navbar-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li class="mobile-only"><a href="login.html">Login</a></li>
+        <li class="mobile-only"><a href="register.html" class="btn btn-primary">Register</a></li>
+      </ul>
+
+      <div class="navbar-actions desktop-only">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+
+      <div class="mobile-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>Delicious Food <span>Delivered</span> to Your Campus</h1>
+        <p>Order from the best campus restaurants and get your food delivered by fellow students. Fast, affordable, and
+          convenient!</p>
+        <div class="hero-buttons">
+          <a href="menu.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-utensils"></i> Order Now
+          </a>
+          <a href="register.html?role=delivery" class="btn btn-secondary btn-lg">
+            <i class="fas fa-motorcycle"></i> Become a Delivery Boy
+          </a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/images/hero-food.png" alt="Delicious Food">
+        <div class="floating-card delivery-time">
+          <i class="fas fa-clock"></i>
+          <div>
+            <span>Fast Delivery</span>
+            <small>30-45 mins</small>
+          </div>
+        </div>
+        <div class="floating-card rating">
+          <i class="fas fa-star"></i>
+          <div>
+            <span>4.8 Rating</span>
+            <small>1000+ Reviews</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Items Section -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <h2>Popular Dishes</h2>
+        <p>Explore our most loved campus food items</p>
+      </div>
+
+      <div class="food-grid" id="popularFoods">
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <i class="fas fa-spinner fa-spin"></i>
+          <h3>Loading popular dishes</h3>
+          <p>Fetching the latest campus favorites.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="menu.html" class="btn btn-primary btn-lg">
+          View Full Menu <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose CampusBites?</h2>
+        <p>We make campus food delivery easy and convenient</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Fast Delivery</h3>
+          <p>Get your food delivered within 30-45 minutes by our student delivery team</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-wallet"></i>
+          </div>
+          <h3>Affordable Prices</h3>
+          <p>Student-friendly prices with special campus discounts and deals</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-hand-holding-usd"></i>
+          </div>
+          <h3>Earn as Delivery Boy</h3>
+          <p>BS students can earn money by delivering food part-time</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3>Quality Food</h3>
+          <p>Fresh and hygienic food from trusted campus restaurants</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>About CampusBites</h2>
+        <p>Your trusted campus food delivery partner</p>
+      </div>
+
+      <div class="about-content">
+        <p>
+          CampusBites is a food delivery platform designed specifically for college students and staff.
+          We connect you with the best food options on and around campus, delivered quickly by fellow students.
+        </p>
+        <p>
+          Our mission is to make quality food accessible to everyone on campus while providing
+          earning opportunities for students through our delivery partner program.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>CampusBites</h3>
+          <p>Your favorite food delivered fast on campus. Order now and enjoy delicious meals!</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><i class="fas fa-envelope"></i> support@campusbites.com</li>
+            <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+            <li><i class="fas fa-map-marker-alt"></i>GPGC Mardan - CS Department</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Opening Hours</h3>
+          <ul>
+            <li><i class="fas fa-clock"></i> Mon - Fri: 10:00 AM - 02:00 PM</li>
+            <li><i class="fas fa-clock"></i> Sat - Sun: 10:00 AM - 02:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CampusBites. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/recipe-assistant.js"></script>
+</body>
+
+</html>

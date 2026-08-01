@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Dashboard - CampusBites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard" id="deliveryDashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="assets/images/default-avatar.png" alt="Delivery Boy">
+        <div>
+          <h3 id="userName">Loading...</h3>
+          <p>Delivery Partner</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="active" data-section="orders"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li><a href="#" data-section="orders"><i class="fas fa-list"></i> Orders</a></li>
+          <li><a href="#" data-section="profile"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" onclick="handleLogout(event)"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" onclick="document.querySelector('.sidebar').classList.remove('open')"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="dashboard-header">
+        <h1>Delivery Dashboard</h1>
+        <div class="header-actions">
+          <div class="availability-toggle">
+            <span id="availabilityStatus" style="font-weight: 500;">Offline</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="availabilityToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-section" id="ordersSection">
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Total Orders Picked</h4>
+              <p id="totalOrdersPicked">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Total Earnings</h4>
+              <p id="totalEarnings">Rs. 0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon info">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Available Orders</h4>
+              <p id="availableOrdersCount">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="available">Available Orders</button>
+          <button class="tab-btn" data-tab="my-pickups">My Pickups</button>
+        </div>
+
+        <!-- Available Orders Tab -->
+        <div class="tab-content active" id="available">
+          <div class="orders-grid" id="availableOrders">
+            <div class="empty-state">
+              <i class="fas fa-inbox"></i>
+              <h3>No Available Orders</h3>
+              <p>Check back soon for new delivery requests!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Pickups Tab -->
+        <div class="tab-content" id="my-pickups">
+          <div class="orders-grid" id="myPickups">
+            <div class="empty-state">
+              <i class="fas fa-box-open"></i>
+              <h3>No Orders Picked</h3>
+              <p>You haven't picked any orders yet!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-section hidden" id="profileSection">
+        <div class="content-card">
+          <div class="content-card-header">
+            <h3>My Profile</h3>
+          </div>
+          <div class="content-card-body">
+            <form id="deliveryProfileForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" id="profileName" required>
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="profileEmail" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="tel" id="profilePhone" required>
+                </div>
+                <div class="form-group">
+                  <label>Department</label>
+                  <input type="text" id="profileDepartment" required>
+                </div>
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Update Profile
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/delivery.js"></script>
+</body>
+</html>

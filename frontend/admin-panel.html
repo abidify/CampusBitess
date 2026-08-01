@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - CampusBites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .admin-section.hidden {
+      display: none;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .table-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .popular-food-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .popular-food-item:last-child {
+      border-bottom: none;
+    }
+    .popular-food-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .popular-food-item h5 {
+      margin-bottom: 3px;
+    }
+    .popular-food-item p {
+      color: var(--text-gray);
+      font-size: 0.9rem;
+    }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .modal-header h3 {
+      font-size: 1.3rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-gray);
+    }
+    .text-success {
+      color: var(--success-color);
+    }
+    .text-gray {
+      color: var(--text-gray);
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard" id="adminPanel">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="assets/images/logo.png" alt="Admin">
+        <div>
+          <h3 id="adminUserName">Admin Panel</h3>
+          <p>CampusBites</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li><a href="#" data-section="food"><i class="fas fa-utensils"></i> Manage Food</a></li>
+          <li><a href="#" data-section="users"><i class="fas fa-users"></i> Manage Users</a></li>
+          <li><a href="#" data-section="orders"><i class="fas fa-shopping-bag"></i> Track Orders</a></li>
+          <li><a href="#" data-section="reports"><i class="fas fa-chart-bar"></i> Delivery Reports</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" onclick="handleLogout(event)"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" onclick="document.querySelector('.sidebar').classList.remove('open')"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="dashboard-header">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="header-actions">
+          <span id="currentDate"></span>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div class="admin-section" id="dashboardSection">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Total Customers</h4>
+              <p id="totalUsers">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon info">
+              <i class="fas fa-motorcycle"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Delivery Boys</h4>
+              <p id="totalDeliveryBoys">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon warning">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Food Items</h4>
+              <p id="totalFoodItems">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="stat-info">
+              <h4>Total Orders</h4>
+              <p id="totalOrders">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 25px;">
+          <div class="content-card">
+            <div class="content-card-header">
+              <h3>Order Statistics</h3>
+            </div>
+            <div class="content-card-body">
+              <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="text-center">
+                  <div style="font-size: 2rem; color: var(--warning-color); font-weight: 700;" id="pendingOrders">0</div>
+                  <p style="color: var(--text-gray);">Pending</p>
+                </div>
+                <div class="text-center">
+                  <div style="font-size: 2rem; color: var(--info-color); font-weight: 700;" id="pickedOrders">0</div>
+                  <p style="color: var(--text-gray);">Picked</p>
+                </div>
+                <div class="text-center">
+                  <div style="font-size: 2rem; color: var(--success-color); font-weight: 700;" id="deliveredOrders">0</div>
+                  <p style="color: var(--text-gray);">Delivered</p>
+                </div>
+                <div class="text-center">
+                  <div style="font-size: 2rem; color: var(--primary-color); font-weight: 700;" id="totalRevenue">Rs. 0</div>
+                  <p style="color: var(--text-gray);">Revenue</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="content-card-header">
+              <h3>Popular Food</h3>
+            </div>
+            <div class="content-card-body" id="popularFood">
+              <p class="text-center">No data available</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-card-header">
+            <h3>Recent Orders</h3>
+            <a href="#" data-section="orders" class="btn btn-primary btn-sm" onclick="showSection('orders')">View All</a>
+          </div>
+          <div class="content-card-body">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrders">
+                  <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food Management Section -->
+      <div class="admin-section hidden" id="foodSection">
+        <div class="content-card">
+          <div class="content-card-header">
+            <h3>Manage Food Items</h3>
+            <button class="btn btn-primary btn-sm" onclick="openFoodModal()">
+              <i class="fas fa-plus"></i> Add Food
+            </button>
+          </div>
+          <div class="content-card-body">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="foodTableBody">
+                  <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Section -->
+      <div class="admin-section hidden" id="usersSection">
+        <div class="tabs">
+          <button class="tab-btn active" data-role="">All</button>
+          <button class="tab-btn" data-role="customer">Customers</button>
+          <button class="tab-btn" data-role="delivery">Delivery Boys</button>
+        </div>
+
+        <div class="content-card">
+          <div class="content-card-header">
+            <h3>Manage Users</h3>
+          </div>
+          <div class="content-card-body">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+      <div class="admin-section hidden" id="ordersSection">
+        <div class="content-card">
+          <div class="content-card-header">
+            <h3>Track Orders</h3>
+            <div>
+              <select id="orderStatusFilter" style="padding: 8px 15px; border: 1px solid #ddd; border-radius: 6px;">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="picked">Picked</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="content-card-body">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Delivery Boy</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports Section -->
+      <div class="admin-section hidden" id="reportsSection">
+        <div class="content-card">
+          <div class="content-card-header">
+            <h3>Delivery Boy Reports</h3>
+          </div>
+          <div class="content-card-body">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Total Picked</th>
+                    <th>Delivered</th>
+                    <th>In Progress</th>
+                    <th>Earnings</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsTableBody">
+                  <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Food Modal -->
+  <div class="modal" id="foodModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="foodModalTitle">Add New Food</h3>
+        <button class="modal-close" onclick="closeFoodModal()">&times;</button>
+      </div>
+      <form id="foodForm">
+        <div class="form-group">
+          <label>Food Name *</label>
+          <input type="text" id="foodName" required>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="foodDescription" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Price (Rs.) *</label>
+          <input type="number" id="foodPrice" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Image URL *</label>
+          <input type="text" id="foodImage" placeholder="assets/images/food/biryani.jpg" required>
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="foodCategory" required>
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="snacks">Snacks</option>
+            <option value="beverages">Beverages</option>
+            <option value="desserts">Desserts</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preparation Time (minutes)</label>
+          <input type="number" id="prepTime" value="20" min="5">
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="foodAvailable" checked>
+            Available for order
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-save"></i> Save Food Item
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - CampusBites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/recipe-assistant.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .menu-header {
+      background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-light) 100%);
+      padding: 60px 0;
+      text-align: center;
+      color: var(--text-light);
+    }
+    .menu-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    .menu-header p {
+      color: var(--text-gray);
+      font-size: 1.1rem;
+    }
+    .category-filter {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .category-btn {
+      padding: 10px 25px;
+      border: 2px solid #ddd;
+      background: white;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    .category-btn:hover,
+    .category-btn.active {
+      border-color: var(--primary-color);
+      background: var(--primary-color);
+      color: white;
+    }
+    .search-bar {
+      max-width: 500px;
+      margin: 0 auto 40px;
+      position: relative;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 15px 50px 15px 20px;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      font-size: 1rem;
+    }
+    .search-bar button {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .food-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-direct {
+      background: transparent;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+      padding: 8px 16px;
+      border-radius: var(--border-radius);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-direct:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+    .cart-floating-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-floating-btn:hover {
+      transform: scale(1.1);
+    }
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--danger-color);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="assets/images/logo.png" alt="CampusBites">
+        <span>Campus<span>Bites</span></span>
+      </a>
+
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li class="mobile-only"><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+        <li class="mobile-only"><a href="login.html">Login</a></li>
+      </ul>
+
+      <div class="navbar-actions desktop-only">
+        <a href="cart.html" class="btn btn-outline" style="position: relative;">
+          <i class="fas fa-shopping-cart"></i> Cart
+          <span class="cart-count">0</span>
+        </a>
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </div>
+
+      <div class="mobile-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Menu Header -->
+  <section class="menu-header">
+    <div class="container">
+      <h1>Our Menu</h1>
+      <p>Discover delicious food from campus restaurants</p>
+    </div>
+  </section>
+
+  <!-- Menu Content -->
+  <section class="section">
+    <div class="container">
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" id="searchFood" placeholder="Search for food...">
+        <button><i class="fas fa-search"></i></button>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="category-filter">
+        <button class="category-btn active" data-category="all">All</button>
+        <button class="category-btn" data-category="breakfast">Breakfast</button>
+        <button class="category-btn" data-category="lunch">Lunch</button>
+        <button class="category-btn" data-category="dinner">Dinner</button>
+        <button class="category-btn" data-category="snacks">Snacks</button>
+        <button class="category-btn" data-category="beverages">Beverages</button>
+        <button class="category-btn" data-category="desserts">Desserts</button>
+      </div>
+
+      <!-- Food Grid -->
+      <div class="food-grid" id="menuFoods">
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <i class="fas fa-spinner fa-spin"></i>
+          <h3>Loading menu</h3>
+          <p>Please wait while we fetch the latest food items.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Cart Button -->
+  <a href="cart.html" class="cart-floating-btn">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count" style="display: none;">0</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 CampusBites. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/recipe-assistant.js"></script>
+</body>
+</html>

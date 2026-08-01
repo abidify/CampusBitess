@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - CampusBites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/recipe-assistant.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .cart-page {
+      padding: 40px 0;
+      min-height: calc(100vh - 200px);
+    }
+    .cart-page h1 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: var(--secondary-color);
+    }
+    .cart-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+    .cart-items {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 25px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto auto auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .cart-item-image img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: var(--border-radius);
+    }
+    .cart-item-details h4 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+    .cart-item-price {
+      color: var(--text-gray);
+      font-size: 0.9rem;
+    }
+    .cart-item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .qty-btn:hover {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+    .cart-item-quantity span {
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+    .cart-item-total p {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-color);
+    }
+    .cart-item-remove {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: rgba(220, 53, 69, 0.1);
+      color: var(--danger-color);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .cart-item-remove:hover {
+      background: var(--danger-color);
+      color: white;
+    }
+    .cart-summary {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 25px;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+    .cart-summary h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      color: var(--text-gray);
+    }
+    .summary-row.total {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--secondary-color);
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+      margin-top: 15px;
+    }
+    .checkout-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: var(--primary-color);
+    }
+    .continue-shopping:hover {
+      text-decoration: underline;
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .empty-cart i {
+      font-size: 5rem;
+      color: var(--text-gray);
+      margin-bottom: 20px;
+    }
+    .empty-cart h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+    }
+    .empty-cart p {
+      color: var(--text-gray);
+      margin-bottom: 25px;
+    }
+    @media (max-width: 768px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+      .cart-item {
+        grid-template-columns: 80px 1fr auto;
+        gap: 15px;
+      }
+      .cart-item-total,
+      .cart-item-remove {
+        grid-column: span 3;
+        justify-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="assets/images/logo.png" alt="CampusBites">
+        <span>Campus<span>Bites</span></span>
+      </a>
+
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li class="mobile-only"><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+        <li class="mobile-only"><a href="login.html">Login</a></li>
+      </ul>
+
+      <div class="navbar-actions desktop-only">
+        <a href="cart.html" class="btn btn-outline" style="position: relative;">
+          <i class="fas fa-shopping-cart"></i> Cart
+          <span class="cart-count">0</span>
+        </a>
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </div>
+
+      <div class="mobile-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Page -->
+  <section class="cart-page">
+    <div class="container">
+      <h1><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+
+      <div class="cart-container">
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be loaded dynamically -->
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Your cart is empty</h3>
+            <p>Browse our menu and add some delicious food!</p>
+            <a href="menu.html" class="btn btn-primary">Browse Menu</a>
+          </div>
+        </div>
+
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">Rs. 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span id="deliveryFee">Rs. 50</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="totalAmount">Rs. 0</span>
+          </div>
+          <button class="btn btn-primary checkout-btn" id="proceedToCheckout">
+            <i class="fas fa-credit-card"></i> Proceed to Checkout
+          </button>
+          <a href="menu.html" class="continue-shopping">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 CampusBites. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Initialize cart page
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+      updateCartCount();
+    });
+  </script>
+  <script src="js/recipe-assistant.js"></script>
+</body>
+</html>

@@ -1,15 +1,7 @@
 /**
  * API Service - Centralized HTTP client for backend communication
  */
-
-const API_BASE_URL = (() => {
-  const protocol = window.location.protocol && window.location.protocol.startsWith('http')
-    ? window.location.protocol
-    : 'http:';
-  const hostname = window.location.hostname || 'localhost';
-  return `${protocol}//${hostname}:5000/api`;
-})();
-
+const API_BASE_URL = "https://campusbitess.onrender.com/api";
 // Helper function to get auth token
 const getToken = () => localStorage.getItem('token');
 

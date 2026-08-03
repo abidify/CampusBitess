@@ -996,13 +996,15 @@ input:focus, select:focus, textarea:focus {
 /* Phones */
 @media (max-width: 768px) {
   .floating-card {
-    padding: 6px 9px;
-    gap: 6px;
-    border-radius: 10px;
-    width: 112px;
-    min-width: 112px;
-    max-width: 112px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    padding: 4px 7px;
+    gap: 4px;
+    border-radius: 8px;
+    width: 92px;
+    min-width: 92px;
+    max-width: 92px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transform: scale(0.82);
+    transform-origin: top left;
   }
 
   .floating-card.delivery-time {
@@ -1013,18 +1015,19 @@ input:focus, select:focus, textarea:focus {
   .floating-card.rating {
     right: 6px;
     bottom: 8px;
+    transform-origin: bottom right;
   }
 
   .floating-card i {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
   }
 
   .floating-card span {
-    font-size: 0.72rem;
+    font-size: 0.62rem;
   }
 
   .floating-card small {
-    font-size: 0.6rem;
+    font-size: 0.5rem;
   }
 
   .food-grid {
@@ -1066,16 +1069,25 @@ input:focus, select:focus, textarea:focus {
   }
 
   .floating-card {
-    padding: 8px 14px;
-    gap: 8px;
+    padding: 4px 7px;
+    gap: 4px;
+    width: 92px;
+    min-width: 92px;
+    max-width: 92px;
+    border-radius: 8px;
+    transform: scale(0.82);
   }
 
   .floating-card span {
-    font-size: 0.85rem;
+    font-size: 0.62rem;
+  }
+
+  .floating-card small {
+    font-size: 0.5rem;
   }
 
   .floating-card i {
-    font-size: 1rem;
+    font-size: 0.7rem;
   }
 }
 

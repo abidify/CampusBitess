@@ -995,6 +995,35 @@ input:focus, select:focus, textarea:focus {
 
 /* Phones */
 @media (max-width: 768px) {
+  .floating-card {
+    padding: 8px 12px;
+    gap: 8px;
+    border-radius: 12px;
+    max-width: 140px;
+  }
+
+  .floating-card.delivery-time {
+    top: 12px;
+    left: 8px;
+  }
+
+  .floating-card.rating {
+    right: 8px;
+    bottom: 12px;
+  }
+
+  .floating-card i {
+    font-size: 0.95rem;
+  }
+
+  .floating-card span {
+    font-size: 0.78rem;
+  }
+
+  .floating-card small {
+    font-size: 0.66rem;
+  }
+
   .food-grid {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
